@@ -1,0 +1,32 @@
+<div class="text-center py-5">
+  <h1 class="display-4 text-primary fw-bold animate__animated animate__fadeInDown">
+    Welcome to LAB05 App
+  </h1>
+  <p class="lead text-secondary animate__animated animate__fadeInUp animate__delay-1s">
+    Quản lý nhà cung cấp và sản phẩm dễ dàng
+  </p>
+
+  <div class="mt-4">
+    <% if (user) { %>
+      <p class="text-success fw-bold animate__animated animate__fadeInUp">
+        Xin chào, <%= user.username %> ( <%= user.email %> )
+      </p>
+      <a href="/products" class="btn btn-lg btn-primary shadow me-2 animate__animated animate__zoomIn animate__delay-2s">
+        Quản lý sản phẩm
+      </a>
+      <a href="/suppliers" class="btn btn-lg btn-info shadow me-2 animate__animated animate__zoomIn animate__delay-2s">
+        Quản lý nhà cung cấp
+      </a>
+      <a href="/auth/logout" class="btn btn-lg btn-danger shadow animate__animated animate__zoomIn animate__delay-3s">
+        Logout
+      </a>
+    <% } else { %>
+      <a href="/auth/login" class="btn btn-lg btn-success shadow me-2 animate__animated animate__zoomIn animate__delay-2s">
+        Login
+      </a>
+      <a href="/auth/register" class="btn btn-lg btn-outline-primary shadow animate__animated animate__zoomIn animate__delay-3s">
+        Register
+      </a>
+    <% } %>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="container">
+  <h2><%= product._id ? "Edit Product" : "Add Product" %></h2>
+
+  <form method="POST" action="<%= product._id ? '/products/' + product._id + '/edit' : '/products/create' %>">
+    <div class="mb-3">
+      <label>Name</label>
+      <input type="text" name="name" class="form-control" value="<%= product.name || '' %>" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Price</label>
+      <input type="number" name="price" class="form-control" value="<%= product.price || '' %>" required>
+    </div>
+    <div class="mb-3">
+  <label>Quantity</label>
+  <input type="number" name="quantity" class="form-control" value="<%= product.quantity || '' %>" required>
+</div>
+
+    <div class="mb-3">
+      <label>Supplier</label>
+      <select name="supplier" class="form-control">
+        <% suppliers.forEach(supplier => { %>
+          <option value="<%= supplier._id %>" <%= product.supplier && product.supplier.toString() === supplier._id.toString() ? 'selected' : '' %>>
+            <%= supplier.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      <%= product._id ? "Update" : "Create" %>
+    </button>
+  </form>
+</div>

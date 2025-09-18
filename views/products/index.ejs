@@ -1,0 +1,26 @@
+
+<div class="d-flex justify-content-between align-items-center mb-3 animate__animated animate__fadeInDown">
+  <h2 class="text-success">Products</h2>
+ <a href="/products/create" class="btn btn-success animate__animated animate__pulse animate__infinite">+ Add Product</a>
+
+</div>
+<table class="table table-striped shadow animate__animated animate__fadeInUp">
+  <thead class="table-success">
+    <tr><th>Name</th><th>Price</th><th>Qty</th><th>Supplier</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    <% products.forEach(p => { %>
+      <tr class="animate__animated animate__fadeInUp animate__delay-1s">
+        <td><%= p.name %></td>
+        <td>$<%= p.price %></td>
+        <td><%= p.quantity %></td>
+        <td><%= p.supplier ? p.supplier.name : '' %></td>
+        <td>
+        <a href="/products/<%= p._id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+<a href="/products/<%= p._id %>/delete" class="btn btn-sm btn-danger">Delete</a>
+
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
